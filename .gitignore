@@ -1,0 +1,4 @@
+work/
+*.blend1
+__pycache__/
+*.db

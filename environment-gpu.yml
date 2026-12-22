@@ -1,0 +1,21 @@
+# micromamba create -f environment.yml && micromamba activate photogrammetry-demo-claude
+# # * micromamba 2.10 reads `__cuda` from /usr/local/cuda/version.json before falling back to nvidia-smi, so pass CONDA_OVERRIDE_CUDA=13.5 when creating the env. 
+name: photogrammetry-demo-claude
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - cuda-toolkit=13.4
+  - colmap=*=cuda_134*
+  - pycolmap=*=cuda_134*
+  - openmvs=*=cuda13*
+  - numpy
+  - scipy
+  - pillow
+  - opencv
+  - openexr
+  - ffmpeg
+  - packaging
+  - pip
+  - pip:
+      - bpy       # Blender 5.3.1 as a Python module (Cycles: CPU, CUDA, OptiX)

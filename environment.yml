@@ -1,17 +1,20 @@
-# micromamba create -f environment.yml && micromamba activate photogrammetry-demo
+# micromamba create -f environment.yml && micromamba activate photogrammetry-demo-claude
 # Tested in a CPU-only Linux container on 2026-12-21 with these exact versions.
-name: photogrammetry-demo
+name: photogrammetry-demo-claude
 channels:
   - conda-forge
 dependencies:
-  - python=3.13          # bpy 5.3.1 wheels exist only for Python 3.13
+  - python=3.13
+  - colmap=*=cpu*
+  - pycolmap=*=cpu*
+  - openmvs=*=cpu*
+  - numpy
+  - scipy
+  - pillow
+  - opencv
+  - openexr
   - ffmpeg
+  - packaging
   - pip
   - pip:
-      - bpy==5.3.1       # Blender 5.3.1 as a Python module (Cycles: CPU, CUDA, OptiX)
-      - pycolmap==4.2.1  # COLMAP 4.2.1 bindings (PyPI wheel is CPU-only)
-      - numpy==2.5.5
-      - scipy==1.18.1
-      - opencv-python-headless==5.1.0.95
-      - OpenEXR==3.5.5
-      - pillow==13.0.0
+      - bpy       # Blender 5.3.1 as a Python module (Cycles: CPU, CUDA, OptiX)

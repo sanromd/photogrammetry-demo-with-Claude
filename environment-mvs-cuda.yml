@@ -1,0 +1,9 @@
+# Dense reconstruction tools with CUDA (NVIDIA GPU). NOT tested in the build container (no GPU).
+# micromamba create -f environment-mvs-cuda.yml
+# Package builds checked on conda-forge on 2026-12-21: openmvs 2.4.0 (cuda12, cuda13 builds), colmap 4.2.1 (cuda builds).
+name: mvs
+channels:
+  - conda-forge
+dependencies:
+  - openmvs=2.4.0=cuda*
+  - colmap=4.2.1=cuda*

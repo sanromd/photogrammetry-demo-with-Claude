@@ -1,0 +1,8 @@
+# Dense reconstruction tools, CPU only. Tested in the build container on 2026-12-21.
+# micromamba create -f environment-mvs-cpu.yml
+name: mvs
+channels:
+  - conda-forge
+dependencies:
+  - openmvs=2.4.0=cpu*
+  - colmap=4.2.1=cpu*

@@ -1,0 +1,44 @@
+{
+ "images_total": 573,
+ "images_registered": 568,
+ "pairs": 10355,
+ "points": 102639,
+ "mean_track_length": 10.341527099835345,
+ "mean_reproj_error_px": 0.4987095353512455,
+ "sim3_scale": 0.709480763620814,
+ "cam_pos_err_m": {
+  "median": 0.0004496169244670924,
+  "p95": 0.0018593833059902167,
+  "max": 0.005767207356659075
+ },
+ "cam_rot_err_deg": {
+  "median": 0.0068484365623473495,
+  "p95": 0.06722350885994695,
+  "max": 0.5014857804768103
+ },
+ "timing_s": {
+  "features_s": 153.3263750076294,
+  "matching_s": 283.04925322532654,
+  "mapping_s": 664.6503138542175
+ },
+ "dense": {
+  "method": "OpenMVS 2.4.0 CPU DensifyPointCloud, resolution level 1, then fuse_depthmaps.py",
+  "depth_maps": 563,
+  "depth_map_px": [
+   1200,
+   800
+  ],
+  "depth_estimation": [
+   "2h28m39s517ms"
+  ],
+  "geometric_consistency_passes": [
+   "39m12s67ms",
+   "38m49s419ms"
+  ],
+  "fusion": "fuse_depthmaps.py: 2 mm voxels within 0.6 m of the spine, 12 mm elsewhere, crop 6 m; 7 min",
+  "points_min_views_2": 13831414,
+  "points_min_views_4": 6816120,
+  "points_min_views_10": 2925443,
+  "note": "OpenMVS built-in fusion was killed by the out-of-memory killer (16 GB) at 72 %. 22 partial .geo.dmap files from an interrupted rerun were also read by the fusion (fixed in the script since); effect on the min_views 10 cloud is at most one extra vote for 22 of 563 views."
+ }
+}

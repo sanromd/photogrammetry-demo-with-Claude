@@ -1,0 +1,50 @@
+# Full-scale profile for an NVIDIA RTX 4090: 2617 stills at 2400 px, global SfM, dense OpenMVS at half resolution (1200 px depth maps).
+# NOT run in the build container. Times are estimates.
+# Units: metres, millimetres where named, seconds.
+
+[paths]
+work = "work"                 # all generated data goes here (ignored by git)
+
+[capture]
+focal_mm = 43.0               # virtual lens focal length
+sensor_mm = 36.0              # sensor width (36 mm x 24 mm full frame assumed)
+width_px = 2400               # still width; height = width * 2 / 3
+samples = 32                  # Cycles samples per still (denoised)
+bounces = 4                   # Cycles light bounces
+# Wide rings around the subject centre: [elevation deg, radius m, number of stills]
+rings = [[3, 4.8, 120], [14, 5.0, 120], [27, 5.2, 110], [42, 5.4, 90], [60, 5.6, 50], [80, 5.8, 12]]
+# Close rings around points on the mermaid: [x, y, z, elevation deg, radius m, number of stills]
+close = [
+  [-0.65, 0.0, 0.90, -5, 2.0, 150], [-0.65, 0.0, 0.90, 15, 2.1, 160], [-0.65, 0.0, 0.90, 35, 2.2, 140], [-0.65, 0.0, 0.90, 60, 2.3, 100], [-0.65, 0.0, 0.90, 82, 2.4, 35],
+  [0.27, 0.0, 1.55, 0, 1.9, 150], [0.27, 0.0, 1.55, 15, 2.0, 160], [0.27, 0.0, 1.55, 35, 2.1, 140], [0.27, 0.0, 1.55, 60, 2.2, 100], [0.27, 0.0, 1.55, 82, 2.3, 35],
+  [0.95, 0.0, 1.85, 0, 1.6, 150], [0.95, 0.0, 1.85, 15, 1.7, 160], [0.95, 0.0, 1.85, 35, 1.8, 140], [0.95, 0.0, 1.85, 60, 1.9, 100], [0.95, 0.0, 1.85, 82, 2.0, 35],
+  # below the chest and face: she faces the water, so these see her front and face
+  [0.27, 0.0, 1.55, -30, 1.9, 140], [0.75, 0.0, 1.62, -30, 1.6, 140], [0.75, 0.0, 1.62, -50, 1.5, 80],
+]
+
+[reconstruct]
+max_features = 20000          # SIFT features per image
+neighbours = 30               # images matched to each image (spatial pairing)
+mapper = "global"             # "global" is much faster for thousands of stills
+dense = "openmvs"             # "none", "openmvs" (CPU or CUDA) or "colmap" (CUDA only)
+dense_level = 1               # OpenMVS resolution level: 0 full, 1 half, 2 quarter
+dense_max_points = 20000000    # random subsample of the dense cloud for rendering
+
+[render]
+width_px = 1080               # video frame width (9:16 portrait, as an Instagram reel)
+height_px = 1920
+fps = 24
+seconds = 12.0
+samples = 128                 # Cycles samples per frame (no denoiser, the noise reads as grain)
+lens_mm = 28.0                # fly-through camera focal length
+fstop = 1.8                   # small f-number = strong depth of field (miniature look)
+glow_fraction = 0.0003        # fraction of points drawn as large glowing squares (about 700 for 2.3 million points)
+min_views = 10                # keep dense points seen by at least this many depth maps (removes edge noise)
+max_points = 20000000          # random subsample of the cloud for rendering
+crop_radius_m = 4.5           # keep points within this distance of the subject (ragged edge)
+
+[composite]
+exposure = 0.9
+bloom = 0.7
+grain = 0.035
+crf = 18                      # H.264 quality (lower = better, larger file)
